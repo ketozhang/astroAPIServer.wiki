@@ -125,7 +125,7 @@ Now, you may wonder why this looks weird and where are all the field names. You 
         {"distance": 19.2, "name": "Uranus"},
         {"distance": 30.05, "name": "Neptune"},
     ],
-    "query": "SELECT * from planets ORDER BY `distance` LIMIT ?; [100]",
+    "query": "SELECT * from planets;",
 }
 ```
 
