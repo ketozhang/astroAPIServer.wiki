@@ -19,7 +19,7 @@ api = API(app, get_database=None)
 def get_data():
     return jsonify({'data': 42})
 ```
-> Note: `PROJECT_PATH` and `pathlib.Path` is optional and will be used later. It's important to have because it solve a ton of path environment issues
+> Note: `PROJECT_PATH` and `pathlib.Path` is optional and will be used later. It's important to have because it can solve a ton of path environment issues.
 
 Let's host the Flask server.
 
