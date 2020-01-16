@@ -169,7 +169,7 @@ def get_planets():
     return api.execute_query(database, query, use_global_params=True)
 ```
 
-What this does is add the `select`, `orderby`, `desc`, `limit` query arguments to the API endpoint. Try it out `/planets?select=name&orderby=distance&desc=True&limit=3`:
+What this does is add the `select`, `orderby`, `desc`, `limit` query arguments to the API endpoint. After setting `use_global_params=True`, try it out at `localhost:5000/planets?select=name&orderby=distance&desc=True&limit=3`:
 
 ```json
 {
