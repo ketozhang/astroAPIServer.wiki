@@ -201,7 +201,7 @@ def get_planet(planet):
     param = [planet]
     return api.execute_query(database, query, param, use_global_params=True)
 ```
-> **Note:** The `WHERE` clause uses the placeholder `?` for its arguments. This is a security measure to prevent what's called SQL injection ([xkcd/327](https://xkcd.com/327/). Different python SQL packages uses different syntax for this placeholder. See the appropriate documentation on query placeholders for you package.
+> **Note:** The `WHERE` clause uses the placeholder `?` for its arguments. This is a security measure to prevent what's called SQL injection ([xkcd/327](https://xkcd.com/327/)). Different python SQL packages uses different syntax for this placeholder. See the appropriate documentation on query placeholders for you package.
 
 ## Securing API Access
 There are two parts to securing API access. The first is to authenticate the users is allowed to access the API (i.e., whether the user is logged in). Second is to check if the requested query is authorized to the user (e.g., [sqlite3](https://docs.python.org/3/library/sqlite3.html).
