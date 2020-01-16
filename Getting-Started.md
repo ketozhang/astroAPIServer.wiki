@@ -244,16 +244,16 @@ def get_planets():
 ...
 ```
 
-Notice that attempting to access `/planets` will return an Unauthorized 401 error, however `/planets/<planets>` is still publically accessible.
+Without logging in, attempting to access `/planets` will return an Unauthorized 401 error. However `/planets/<planets>` is still publicly accessible since the `api.login_required` decorator is not applied to this route.
 
-No we need a way to actually login. As this is an API server, the natural way of logging in is through an API call. So yes, let's add the `/login` and `/logout` endpoints along with the homepage `/` to have a UI to log into:
+Now we need a way to actually login. As this is an API server, the natural way of logging in is through an API call. So, let's add the `/login` and `/logout` endpoints along with the homepage `/` to have a UI to log into:
 
 ```py
 # /path/to/project/app.py
 ...
 @app.route("/")
 def home():
-	return render_template("home.html")
+    return render_template("home.html")
 
 
 @app.route("/login", methods=["POST"])
@@ -278,7 +278,7 @@ def logout():
 ...
 ```
 
-Where `home.html` is a simple login form:
+Where the UI is the homepage `templates/home.html` is a designed as a very simple login form:
 
 ```html
 <!doctype html>
