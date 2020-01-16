@@ -314,6 +314,8 @@ Current User: N/A
 </html>
 ```
 
+Try it out at your homepage. Upon successful login, you'll be redirected back to where you submitted the login form (in this case home). That's because the `login` function above returns the response `api.login(username, password)` which is designed redirect you back where you came from (aka the `Referer` address).
+
 ### Authorization
 
 <!--
