@@ -1,4 +1,4 @@
-Let's get started. To get a taste on how to use astroAPIServer let's create a simple API server that retrieves some data from our database.
+Let's get started. To get a taste on how to use astroAPIServer, let's create a simple API server that retrieves some data from our database.
 
 ## Creating the Flask App
 Here's a boilerplate to create a Flask app that is extended by the astroAPIServer.API module. Let's begin by creating the file `app.py` to the your project directory.
