@@ -191,7 +191,7 @@ What this does is add the `select`, `orderby`, `desc`, `limit` query arguments t
 > **Note:** By default `limit` is set to `100` if no argument is passed. You can this behavior change by setting `api.config["LIMIT_DEFAULT"]` (set it to `0` to disable). The design choice was to prevent querying everything from a very large table.
 
 ### Custom SQL Queries
-`WHERE` clause and more complex queries would be difficult to account for in a single API endpoint (although possible and may be implemented in the future). However, because of how common `WHERE` clauses are dealt with by using path parameters for instance `/planets/<planet>`:
+`WHERE` clause and more complex queries would be difficult to account for in a single API endpoint (although possible and may be implemented in the future). However, it is common that `WHERE` clauses are dealt with by using subpath parameters for instance `/planets/<planet>` may represent executing `SELECT * FROM planets WHERE name=<planet>`. This can be easily implemented as,
 
 ```py
 @app.route("/planets/<planet>")
