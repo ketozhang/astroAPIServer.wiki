@@ -9,7 +9,8 @@ from pathlib import Path
 from astroapiserver import API
 from flask import Flask, jsonify, render_template, request
 
-PROJECT_PATH = Path(__file__).parents[1].resolve()
+PROJECT_PATH = Path(__file__).parent.resolve()
+DATA_PATH = PROJECT_PATH / "data"
 
 
 app = Flask(__name__)
@@ -19,7 +20,7 @@ api = API(app, get_database=None)
 def get_data():
     return jsonify({'data': 42})
 ```
-> **Note:** `PROJECT_PATH` and `pathlib.Path` is optional and will be used later. It's important to have because it can solve a ton of path environment issues.
+> **Note:** `pathlib.Path`, `PROJECT_PATH`, and `DATA_PATH` are optional.
 
 Let's host the Flask server.
 
@@ -134,18 +135,21 @@ By default, cursors all if not many database interface packages return a list of
 For sqlite3 replace `cursor.row_factory` in `get_database`,
 
 ```py
+##################
+# DATABASE HANDLER
+##################
 def get_database(database):
     db_path = DATA_PATH / f"{database}.db"
-	con = sqlite3.connect(db_path)
+    con = sqlite3.connect(db_path)
+
+    def dict_factory(cursor, row):
+        d = {}
+        for idx, col in enumerate(cursor.description):
+            d[col[0]] = row[idx]
+        return d
+
     cursor = con.cursor()
-
-	def dict_factory(cursor, row):
-            d = {}
-            for idx, col in enumerate(cursor.description):
-                d[col[0]] = row[idx]
-            return d
-
-	cursor.row_factory = dict_factory
+    cursor.row_factory = dict_factory
     return cursor
 ```
 
@@ -215,14 +219,23 @@ To register our authentication method, `astroapiserver.API` takes in a keyword p
 ```py
 # /path/to/project/app.py
 ...
+##################
+# DATABASE HANDLER
+##################
+...
 def authenticate(username, password):
+    """
+    Returns the user payload (dict) if login is valid else returns False.
+    """
     if username == "test" and password == "test":
-        payload = {"username": username}
-        return payload
+        user_payload = {"username": username}
+        return user_payload
     else:
         return False
 
-
+#########################
+# WEB AND ADMIN INTERFACE
+#########################
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.urandom(16)
 api = API(app, get_database=get_database, authenticate=authenticate)
@@ -251,28 +264,22 @@ Now we need a way to actually login. As this is an API server, the natural way o
 ```py
 # /path/to/project/app.py
 ...
-@app.route("/")
-def home():
-    return render_template("home.html")
-
-
+###############
+# API ENDPOINTS
+###############
 @app.route("/login", methods=["POST"])
 def login():
     username, password = (request.form.get("username"), request.form.get("password"))
-    logger.info(f"Login Requested for <{username}> ...")
     response = api.login(username, password)
 
     if response is False:
-        logger.info("Login Failed")
         abort(401)
     else:
-        logger.info("Login Success")
         return response
 
 
 @app.route("/logout", methods=["POST"])
 def logout():
-    logger.info("Logout Requested...")
     response = api.logout()
     return response
 ...
